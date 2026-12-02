@@ -1,0 +1,4 @@
+body { background: #f8f9fa; }
+.badge { min-width: 4.5rem; }
+td .form-select { min-width: 8.5rem; }
+@media (max-width: 575.98px) { h1 { font-size: 1.4rem; } }

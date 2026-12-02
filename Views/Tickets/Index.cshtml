@@ -1,0 +1,52 @@
+@{ ViewData["Title"] = "Tickets"; }
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="status">
+        @ok <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<h1 class="h3 mb-3">Tickets</h1>
+
+<div class="row g-2 mb-3">
+    <div class="col-12 col-md-6">
+        <label for="search" class="form-label">Search by title</label>
+        <input id="search" type="search" class="form-control" placeholder="Type to search…" autocomplete="off" />
+    </div>
+    <div class="col-12 col-md-3">
+        <label for="status-filter" class="form-label">Status</label>
+        <select id="status-filter" class="form-select">
+            <option value="">All</option>
+            <option value="Open">Open</option>
+            <option value="InProgress">In Progress</option>
+            <option value="Closed">Closed</option>
+        </select>
+    </div>
+</div>
+
+<div id="action-alert" role="status" aria-live="polite"></div>
+
+<div id="state-loading" class="text-center py-5" hidden>
+    <div class="spinner-border" role="status"><span class="visually-hidden">Loading…</span></div>
+</div>
+<div id="state-empty" class="alert alert-secondary" hidden>No tickets match your filters.</div>
+<div id="state-error" class="alert alert-danger" role="alert" hidden>
+    <span id="state-error-msg">Something went wrong.</span>
+    <button id="retry" type="button" class="btn btn-sm btn-outline-danger ms-2">Retry</button>
+</div>
+
+<div id="ticket-table" class="table-responsive" hidden>
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Title</th><th>Priority</th><th>Status</th><th>Created</th></tr></thead>
+        <tbody id="ticket-rows"></tbody>
+    </table>
+</div>
+
+<component type="typeof(TicketTracker.Components.StatusCounts)" render-mode="Server" />
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/tickets.js"></script>
+    <script src="_framework/blazor.server.js"></script>
+}
